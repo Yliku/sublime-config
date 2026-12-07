@@ -2,7 +2,7 @@
 ## 增加新的配置文件流程，以下均以管理员身份运行CMD来执行命令
 1. 进入仓库目录并创建文件夹
 ```bash
-cd /d D:\www\02config\ && mkdir sublimeText 					// 必须加/d参数才能切换到不同的系统盘
+cd /d D:\www\02config\ && mkdir sublimeText 	// 必须加/d参数才能切换到不同的系统盘
 ```
 
 2. 移动配置文件到Git仓库
@@ -13,6 +13,17 @@ move "%APPDATA%\Sublime Text\Packages\User" D:\www\02config\sublimeText\User
 // 等价下面的两步：
 cd /d "C:\Users\Yliku\AppData\Roaming\Sublime Text\Packages\"  	// Sublime Text文件夹有空格所以要加双引号
 move .\User\ D:\www\02config\sublimeText\User
+```
+
+- VScode（只需要监听目录下的这几个文件）
+	- settings.json 	// Prettier/ESLint/PHP Intelephense/编辑器行为 等配置
+	- keybindings.json 	// 快捷键习惯
+	- snippets/ 		// PHP/JavaScript/Vue等代码片段
+```bash
+move "%APPDATA%\Code\User\settings.json" D:\www\02config\vscode\settings.json
+move "%APPDATA%\Code\User\keybindings.json" D:\www\02config\vscode\keybindings.json
+robocopy "%APPDATA%\Code\User\snippets" D:\www\02config\vscode\snippets /MOVE /E 	// robocopy 可以在 Powershell中运行 	
+// 移动整个文件夹及内容，robocopy是更稳妥的选择，表示递归移动; /MOVE 表示移动文件和目录（复制后从源删除）;  /E 表示包含所有子目录（包括空目录）;
 ```
 
 3. 创建配置文件的软链接，指向Git仓库的配置
